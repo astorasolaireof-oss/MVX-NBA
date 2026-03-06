@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/Usuario/Downloads/paginamvx.html.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVX - NBA | Links Oficiais</title>
+    <link href="./MVX - NBA _ Links Oficiais_files/css2" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030305;
+            --card-bg: #0a0d14;
+            --neon-blue: #00e5ff;
+            --text-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 15px;
+            /* Fundo escuro imitando textura e iluminação central */
+            background-image: radial-gradient(circle at 50% 10%, #111a28 0%, #030305 70%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px; 
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Espaço entre os botões */
+        }
+
+        /* --- LOGO TOPO --- */
+        .main-logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .main-logo h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            font-style: italic;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+            letter-spacing: 2px;
+        }
+        .main-logo h1 span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* --- QUADRADOS DOS BOTÕES --- */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: row; 
+            align-items: center;
+            height: 165px; 
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25);
+            border: 1px solid rgba(0, 229, 255, 0.6);
+        }
+
+        /* --- LADO DO TEXTO --- */
+        .card-content {
+            width: 60%; 
+            padding: 20px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-shadow: 0px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #d1d1d1;
+            margin-bottom: 5px;
+        }
+
+        .neon-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            -webkit-text-stroke: 1px var(--neon-blue);
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.6), 0 0 20px rgba(0, 229, 255, 0.3);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .mini-logo {
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: #fff;
+            opacity: 0.7;
+        }
+        .mini-logo span { color: var(--neon-blue); }
+
+        /* --- LADO DA FOTO --- */
+        .card-image-box {
+            width: 65%; 
+            height: 100%;
+            position: absolute;
+            background-image: url('https://i.ibb.co/gLVrStD3/foto-jpg.png'); 
+            background-size: cover; 
+            background-position: center 35%; 
+            z-index: 1;
+        }
+
+        /* Foto na Direita (Cards 1 e 3) */
+        .img-right {
+            right: 0;
+            top: 0;
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+        }
+
+        /* --- CARD INVERTIDO (Card 2 - Odds Altas) --- */
+        .card.reverse {
+            flex-direction: row-reverse;
+        }
+        .card.reverse .card-content {
+            text-align: right;
+            align-items: flex-end;
+        }
+        /* Foto na Esquerda (Card 2) */
+        .img-left {
+            left: 0;
+            top: 0;
+            background-position: 70% 35%; 
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+        }
+
+        /* =========================================
+           SESSÃO DE PROVA SOCIAL (CARROSSEL)
+           ========================================= */
+        .testimonials-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 229, 255, 0.1);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+        }
+        .section-title span { color: var(--neon-blue); }
+
+        .swipe-hint {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Container que permite rolar para o lado */
+        .carousel {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch; /* Melhora rolagem no iPhone */
+        }
+
+        /* Estilo da barra de rolagem */
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+        .carousel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .carousel::-webkit-scrollbar-thumb {
+            background: rgba(0, 229, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Imagens dos depoimentos */
+        .carousel img {
+            width: 220px; 
+            height: auto;
+            border-radius: 12px;
+            flex-shrink: 0; 
+            scroll-snap-align: center; 
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, border 0.3s ease;
+        }
+
+        .carousel img:hover {
+            transform: scale(1.03);
+            border: 1px solid rgba(0, 229, 255, 0.8);
+        }
+
+        /* Responsividade para celulares pequenos */
+        @media (max-width: 450px) {
+            .neon-title { font-size: 1.35rem; }
+            .subtitle { font-size: 0.75rem; }
+            .card-content { width: 70%; padding: 15px; }
+            .card { height: 150px; } 
+            .carousel img { width: 200px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- LOGO MVX NBA -->
+        <header class="main-logo">
+            <h1>MVX <span>- NBA</span></h1>
+        </header>
+
+        <!-- QUADRADO 1: GRUPO GRATUITO -->
+        <a href="https://t.me/+OeHUViWknmRiNTkx" class="card" target="_blank">
+            <div class="card-content">
+                <p class="subtitle">Entre agora no meu</p>
+                <h2 class="neon-title">GRUPO GRATUITO</h2>
+                <div class="mini-logo">MVX <span>- NBA</span></div>
+            </div>
+            <!-- FOTO NA DIREITA -->
+            <div class="card-image-box img-right"></div>
+        </a>
+
+        <!-- QUADRADO 2: ODDS ALTAS (FOTO NA ESQUERDA) -->
+        <a href="https://t.me/mvxnba" class="card reverse" target="_blank">
+            <!-- FOTO NA ESQUERDA -->
+            <div class="card-image-box img-left"></div>
+            <div class="card-content">
+                <p class="subtitle">Entre no Grupo Exclusivo de</p>
+                <h2 class="neon-title">ODDS ALTAS</h2>
+                <div class="mini-logo">MVX <span>- NBA</span></div>
+            </div>
+        </a>
+
+        <!-- QUADRADO 3: GRUPO VIP -->
+        <a href="https://t.me/mvxnba" class="card" target="_blank">
+            <div class="card-content">
+                <p class="subtitle">Entre agora no meu</p>
+                <h2 class="neon-title">GRUPO VIP</h2>
+                <div class="mini-logo">MVX <span>- NBA</span></div>
+            </div>
+            <!-- FOTO NA DIREITA -->
+            <div class="card-image-box img-right"></div>
+        </a>
+
+        <!-- SESSÃO: PROVA SOCIAL -->
+        <div class="testimonials-section">
+            <h2 class="section-title">NOSSOS <span>RESULTADOS</span></h2>
+            <p class="swipe-hint">← Arraste para o lado para ver mais →</p>
+            
+            <div class="carousel">
+                <!-- Imagens Originais (1 a 9) -->
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-59.jpg" alt="Prova Social 1">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-56.jpg" alt="Prova Social 2">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-52.jpg" alt="Prova Social 3">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-38.jpg" alt="Prova Social 4">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-35.jpg" alt="Prova Social 5">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-30.jpg" alt="Prova Social 6">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-49.jpg" alt="Prova Social 7">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-45.jpg" alt="Prova Social 8">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-21-31-42.jpg" alt="Prova Social 9">
+                
+                <!-- Novas Imagens Adicionadas (10 a 19) -->
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-02-06.jpg" alt="Prova Social 10">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-02-01.jpg" alt="Prova Social 11">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-58.jpg" alt="Prova Social 12">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-54.jpg" alt="Prova Social 13">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-50.jpg" alt="Prova Social 14">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-47.jpg" alt="Prova Social 15">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-43.jpg" alt="Prova Social 16">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-39.jpg" alt="Prova Social 17">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-34.jpg" alt="Prova Social 18">
+                <img src="./MVX - NBA _ Links Oficiais_files/photo-2026-03-05-22-01-30.jpg" alt="Prova Social 19">
+            </div>
+        </div>
+
+    </div>
+
+
+</body></html>
